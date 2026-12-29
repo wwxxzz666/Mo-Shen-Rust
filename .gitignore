@@ -1,0 +1,38 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+package.json
+package-lock.json
+
+# Project generated files
+results/
+stories/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.bak
+
+# Local scratch and generated artifacts
+.claude/
+test-results/
+!docs/assets/homepage-v2.0.3.png
+!docs/assets/studio-v2.0.3.png

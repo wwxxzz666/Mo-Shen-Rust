@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>墨神 Mo-Shen</title>
+  <meta name="description" content="墨神，多智能体小说创作工作台。">
+  <link rel="stylesheet" href="/h5/styles.css">
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-orb orb-c"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-brand-wrap">
+      <span class="topbar-brand">墨神</span>
+      <span class="topbar-subtitle">墨神 · 文字对话</span>
+    </div>
+    <div class="topbar-stream" aria-live="polite">
+      <span class="topbar-stream-label"><i></i> LIVE TRACE</span>
+      <span id="topbar-stream-text">Waiting for workflow input...</span>
+    </div>
+    <nav class="topbar-nav">
+      <button class="topbar-item studio-nav-item" data-view="studio" data-studio-mode="quick" type="button">灵感工坊</button>
+      <button class="topbar-item studio-nav-item" data-view="studio" data-studio-mode="standard" type="button">故事工坊</button>
+      <button class="topbar-item studio-nav-item" data-view="studio" data-studio-mode="deep" type="button">长篇工坊</button>
+      <button class="topbar-item is-active" data-view="home" type="button">首页</button>
+      <button class="topbar-item" data-view="studio" type="button">工作室</button>
+      <button class="topbar-item" data-view="history" type="button">历史</button>
+    </nav>
+  </header>
+
+  <main class="content-area">
+    <section id="view-home" class="view is-active">
+      <div class="home-stage">
+        <div class="home-copy">
+          <p class="view-kicker anim-fade-up delay-1">东方叙事 · 角色对话</p>
+          <h1 class="home-title anim-blur-in delay-2">让灵感在水中流淌。</h1>
+          <p class="home-desc anim-fade-up delay-3">
+            从故事 brief、大纲、角色到章节成稿，墨神把多智能体协作做成一个更像创作器械而不是命令行的空间。
+          </p>
+
+          <div class="home-actions anim-fade-up delay-4">
+            <button class="primary-button home-cta" type="button" data-goto="studio">
+              开始创作
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="outline-button" type="button" data-goto="history">查看历史项目</button>
+          </div>
+
+          <div class="home-metrics anim-fade-up delay-5">
+            <div class="metric-pill">
+              <strong>4</strong>
+              <span>核心智能体</span>
+            </div>
+            <div class="metric-pill">
+              <strong>TXT / DOCX</strong>
+              <span>完整导出</span>
+            </div>
+            <div class="metric-pill">
+              <strong>Streaming</strong>
+              <span>实时创作过程</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-showcase anim-scale-in delay-4">
+          <article class="showcase-pane showcase-pane-main">
+            <div class="showcase-pane-head">
+              <span class="showcase-chip">Live Draft</span>
+              <span class="showcase-dot-row">
+                <i></i><i></i><i></i>
+              </span>
+            </div>
+            <h2>海上记忆之城</h2>
+            <p>策划、架构、写作、总编依次接力，像一块层层折射的玻璃把模糊想法压成具体章节。</p>
+            <div class="showcase-wave"></div>
+          </article>
+
+          <article class="showcase-pane showcase-pane-float showcase-pane-outline">
+            <span class="showcase-pane-label">Outline</span>
+            <p>章节钩子、冲突曲线、连续性提示会同步沉淀到右侧产物面板。</p>
+          </article>
+
+          <article class="showcase-pane showcase-pane-float showcase-pane-room">
+            <span class="showcase-pane-label">Room Log</span>
+            <ul>
+              <li>Planner 设定基调</li>
+              <li>Outline Agent 排布节奏</li>
+              <li>Chapter Writer 生成正文</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="home-studios-heading">
+        <p class="view-kicker">选择一个工作室开始</p>
+        <p class="home-studios-note">不同工作室对应不同的创作深度，后续仍可续写、编辑和导出。</p>
+      </div>
+      <div class="home-studios">
+        <button class="home-studio-card" type="button" data-studio-mode="quick">
+          <span class="home-studio-index">01 / QUICK</span>
+          <strong>灵感工坊</strong>
+          <span>快速把一个想法变成可读的故事初稿。</span>
+          <b>进入工坊 →</b>
+        </button>
+        <button class="home-studio-card" type="button" data-studio-mode="standard">
+          <span class="home-studio-index">02 / STANDARD</span>
+          <strong>故事工坊</strong>
+          <span>补齐世界与角色，适合稳定连载和中篇创作。</span>
+          <b>进入工坊 →</b>
+        </button>
+        <button class="home-studio-card" type="button" data-studio-mode="deep">
+          <span class="home-studio-index">03 / DEEP</span>
+          <strong>长篇工坊</strong>
+          <span>管理复杂设定、伏笔和连续性，面向长篇项目。</span>
+          <b>进入工坊 →</b>
+        </button>
+      </div>
+
+      <div class="home-pipeline legacy-pipeline">
+        <div class="pipeline-node anim-scale-in delay-1">
+          <span class="pipeline-num">01</span>
+          <span class="pipeline-label">策划编辑</span>
+        </div>
+        <div class="pipeline-line anim-fade-up delay-2"></div>
+        <div class="pipeline-node anim-scale-in delay-3">
+          <span class="pipeline-num">02</span>
+          <span class="pipeline-label">剧情架构师</span>
+        </div>
+        <div class="pipeline-line anim-fade-up delay-4"></div>
+        <div class="pipeline-node anim-scale-in delay-5">
+          <span class="pipeline-num">03</span>
+          <span class="pipeline-label">章节写手</span>
+        </div>
+        <div class="pipeline-line anim-fade-up delay-6"></div>
+        <div class="pipeline-node anim-scale-in delay-7">
+          <span class="pipeline-num">04</span>
+          <span class="pipeline-label">总编</span>
+        </div>
+      </div>
+
+      <div class="home-about glass-panel anim-fade-up">
+        <div class="home-about-copy">
+          <p class="home-about-kicker">为什么是工作台，而不是生成器</p>
+          <p>
+            你不只是得到一段文本，而是得到一个可以持续推进、修订、续写、导出的故事项目。墨神把创作的每一层都做成可见、可回看、可继续操作的流程。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-studio" class="view studio-view">
+      <div class="studio-layout">
+        <aside class="studio-left-panel glass-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Creative Setup</p>
+              <h2 class="panel-title">创作设置</h2>
+            </div>
+            <span id="run-state" class="state-badge">就绪</span>
+          </div>
+
+          <div id="studio-setup-view">
+          <div class="studio-intro">
+            <p id="studio-description" class="studio-description"></p>
+            <p id="mode-summary" class="section-caption"></p>
+          </div>
+          <form id="story-form" class="story-form">
+            <div class="panel-section">
+              <h3 class="section-title">故事需求 / 大纲</h3>
+              <p class="section-caption">这是创作的核心输入区。写清人物、冲突、世界规则和你希望抵达的结局。</p>
+              <textarea id="prompt" name="prompt" rows="10" placeholder="描述你想写的故事：背景、人物、冲突、情绪与结局方向都可以。" required></textarea>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-title">参数设置</h3>
+              <details class="advanced-settings">
+                <summary>高级设置 <span>题材、笔触、语气、章节数和字数</span></summary>
+                <div class="param-grid">
+                <label class="param-field">
+                  <span class="param-label">题材</span>
+                  <input id="genre" name="genre" type="text" value="悬疑 / 科幻">
+                </label>
+                <label class="param-field">
+                  <span class="param-label">语气</span>
+                  <input id="tone" name="tone" type="text" value="冷静、抒情、带压迫感">
+                </label>
+                <label class="param-field">
+                  <span class="param-label">读者</span>
+                  <input id="audience" name="audience" type="text" value="成年向">
+                </label>
+                <label class="param-field">
+                  <span class="param-label">参考作家</span>
+                  <select id="author-style" name="author_style" aria-label="选择参考作家">
+                    <option value="">不指定 · 按故事需求创作</option>
+                    <option value="jia_pingwa">贾平凹 · 乡土、人情与沉静叙述</option>
+                    <option value="wang_xiaobo">王小波 · 机智、反讽与思辨感</option>
+                    <option value="wang_shuo">王朔 · 都市口语、锋利对话与调侃</option>
+                    <option value="lv_xin">吕新 · 克制、疏离与碎片化观察</option>
+                    <option value="tian_er">田耳 · 日常质地、隐秘张力与人物群像</option>
+                    <option value="su_tong">苏童 · 感官意象、家族暗流与命运感</option>
+                    <option value="yu_hua">余华 · 平实叙述、荒诞处境与情感节制</option>
+                  </select>
+                </label>
+                <label class="param-field">
+                  <span class="param-label">章节数</span>
+                  <div class="range-wrap">
+                    <input id="chapters" name="chapters" type="number" min="1" step="1" value="3" inputmode="numeric">
+                    <strong id="chapter-count">3 章</strong>
+                  </div>
+                </label>
+                <label class="param-field">
+                  <span class="param-label">每章目标字数</span>
+                  <div class="range-wrap">
+                    <input id="chapter-length" name="chapter_length" type="range" min="300" max="5000" step="100" value="1500" aria-label="每章目标字数">
+                    <strong id="chapter-length-count">1500 字</strong>
+                  </div>
+                </label>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel-actions">
+              <button id="preview-button" class="outline-button" type="button">预览风格（约 200 字）</button>
+              <button id="submit-button" class="primary-button" type="submit" disabled>确认风格后开始</button>
+            </div>
+            <div id="style-preview" class="style-preview is-hidden" aria-live="polite">
+              <p class="style-preview-kicker">STYLE PREVIEW · 不会保存为项目</p>
+              <pre id="style-preview-text"></pre>
+              <div class="preview-actions">
+                <button id="retry-preview-button" class="outline-button" type="button">重新试写</button>
+                <button id="confirm-preview-button" class="primary-button" type="button">这个风格可以</button>
+              </div>
+            </div>
+          </form>
+          </div>
+
+          <div id="studio-run-view" class="is-hidden">
+          <section id="outline-gate" class="outline-gate is-hidden" aria-live="polite">
+            <div class="outline-gate-head">
+              <div>
+                <p class="panel-kicker">OUTLINE CHECKPOINT</p>
+                <h2>大纲已经准备好，确认后再写正文</h2>
+              </div>
+              <button id="outline-mode-toggle" class="outline-button outline-mode-toggle" type="button" aria-pressed="false">切换 Markdown</button>
+            </div>
+            <p id="outline-gate-status" class="outline-gate-status is-hidden" role="status"></p>
+            <div id="outline-beats-editor" class="outline-beats-editor"></div>
+            <div id="outline-raw-editor" class="outline-raw-editor is-hidden">
+              <textarea id="outline-gate-textarea" class="outline-gate-textarea" rows="10" placeholder="在此编辑故事大纲（Markdown）…"></textarea>
+            </div>
+            <pre id="outline-gate-content" class="is-hidden"></pre>
+            <div class="outline-gate-actions">
+              <button id="save-outline-draft-button" class="outline-button" type="button">保存大纲草稿</button>
+              <button id="approve-outline-button" class="primary-button" type="button">确认大纲并继续</button>
+            </div>
+          </section>
+          <div id="progress-panel" class="progress-panel is-hidden" aria-live="polite">
+            <div class="progress-head">
+              <strong id="progress-title">生成中</strong>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-stage" class="progress-stage">准备中…</p>
+          </div>
+          <div class="run-controls">
+            <button id="stop-button" class="stop-button is-hidden" type="button">完成本步骤后暂停</button>
+            <button id="reconnect-task-button" class="primary-button is-hidden" type="button">重新连接</button>
+            <button id="new-story-button" class="outline-button is-hidden" type="button">新建创作</button>
+          </div>
+
+          <div class="panel-section">
+            <h3 class="section-title">智能体状态</h3>
+            <div id="agent-list" class="agent-list"></div>
+          </div>
+          </div>
+        </aside>
+
+        <section class="studio-main">
+          <details id="workflow-map-panel" class="workflow-map-panel tech-panel is-hidden">
+            <summary class="workflow-map-summary">查看 Agent 协作详情</summary>
+            <div class="workflow-map-head">
+              <div>
+                <p class="panel-kicker">Workflow topology</p>
+                <h2 class="panel-title">Multi-Agent control plane</h2>
+              </div>
+              <span class="map-status"><i></i><span id="map-status-text">STANDBY</span></span>
+            </div>
+            <div id="workflow-graph" class="workflow-graph" aria-label="Multi-Agent workflow graph"></div>
+          </details>
+          <div id="studio-chat-shell" class="studio-chat-shell glass-panel is-hidden">
+            <div class="chat-header">
+              <div>
+                <p class="panel-kicker">Writer's Room Feed</p>
+                <h2 class="chat-title">创作过程</h2>
+              </div>
+              <div class="chat-actions">
+                <button id="show-artifacts" class="chat-action-btn archive-toggle" type="button">创作档案</button>
+                <button id="clear-chat" class="chat-action-btn" type="button" title="清空">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chat-container" id="chat-container">
+              <div class="chat-welcome">
+                <div class="chat-welcome-icon">✦</div>
+                <h3>创作过程会在这里展开</h3>
+                <p>左侧设置故事条件后，策划、架构、写作和总编的接力过程会以实时流的形式显示在这里。</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="studio-output" class="studio-output is-hidden">
+            <section class="studio-col studio-col-left glass-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="panel-kicker">Room Notes</p>
+                  <h3 class="panel-title">运行纪要</h3>
+                </div>
+              </div>
+              <div id="activity-log" class="activity-log"></div>
+            </section>
+
+            <section id="artifact-panel" class="studio-col studio-col-right glass-panel is-collapsed">
+              <div class="panel-header compact artifact-panel-header">
+                <div class="artifact-header-left">
+                  <button id="chapter-drawer-toggle" class="outline-button workbench-icon-btn" type="button" aria-controls="chapter-sidebar" aria-expanded="false">章节目录</button>
+                  <div>
+                    <p class="panel-kicker">Artifacts</p>
+                    <h3 class="panel-title">创作产物</h3>
+                  </div>
+                </div>
+                <div class="artifact-header-right">
+                  <div id="save-status-bar" class="save-status-bar is-hidden" aria-live="polite">
+                    <span id="save-status-pill" class="save-status-pill">已保存</span>
+                    <button id="retry-save-button" class="outline-button retry-save-btn is-hidden" type="button">重试保存</button>
+                  </div>
+                  <button id="toggle-inspector-btn" class="outline-button inspector-toggle-btn" type="button" aria-controls="inspector-panel" aria-expanded="false">检查器</button>
+                </div>
+              </div>
+              <div id="workbench-shell" class="workbench-shell">
+                <div id="chapter-drawer-backdrop" class="chapter-drawer-backdrop is-hidden" aria-hidden="true"></div>
+                <aside id="chapter-sidebar" class="chapter-sidebar" aria-label="章节目录">
+                  <div class="chapter-sidebar-head">
+                    <span class="chapter-sidebar-title">章节目录</span>
+                    <button id="collapse-sidebar-btn" class="sidebar-collapse-btn" type="button" title="收起章节目录" aria-label="收起章节目录">‹</button>
+                  </div>
+                  <div id="chapter-sidebar-list" class="chapter-sidebar-list"></div>
+                  <p id="chapter-sidebar-empty" class="chapter-sidebar-empty">暂无章节</p>
+                </aside>
+                <div class="workbench-center">
+                  <div id="artifact-tabs" class="artifact-tabs"></div>
+                  <div id="locked-chapter-banner" class="locked-chapter-banner is-hidden" role="status">
+                    <span>此章已锁定 · 仅可查看，解锁后才能编辑、重写或恢复版本</span>
+                    <button id="unlock-active-chapter-btn" class="outline-button locked-unlock-btn" type="button">解锁本章</button>
+                  </div>
+                  <div id="artifact-content" class="artifact-content"></div>
+                </div>
+                <aside id="inspector-panel" class="inspector-panel is-hidden" aria-label="工作台检查器">
+                  <div class="inspector-head">
+                    <div class="inspector-tabs" role="tablist" aria-label="检查器标签">
+                      <button class="inspector-tab is-active" data-inspector-tab="outline" type="button" role="tab" aria-selected="true">大纲</button>
+                      <button class="inspector-tab" data-inspector-tab="rewrite" type="button" role="tab" aria-selected="false">重写与对比</button>
+                      <button class="inspector-tab" data-inspector-tab="versions" type="button" role="tab" aria-selected="false">版本记录</button>
+                    </div>
+                    <button id="close-inspector-btn" class="inspector-close-btn" type="button" aria-label="关闭检查器">&times;</button>
+                  </div>
+
+                  <div id="inspector-pane-outline" class="inspector-pane" role="tabpanel">
+                    <div class="inspector-pane-head">
+                      <span class="inspector-label">大纲与分章要点</span>
+                      <button id="inspector-outline-mode-toggle" class="outline-button inspector-mini-btn" type="button" aria-pressed="false">Markdown</button>
+                    </div>
+                    <p id="inspector-outline-hint" class="inspector-hint">同步展示故事大纲与分章要点。</p>
+                    <p id="inspector-outline-status" class="outline-gate-status is-hidden" role="status"></p>
+                    <div id="inspector-beats-editor" class="outline-beats-editor"></div>
+                    <textarea id="inspector-outline-textarea" class="inspector-textarea is-hidden" rows="12" placeholder="暂无大纲内容"></textarea>
+                    <div id="inspector-outline-actions" class="inspector-actions is-hidden">
+                      <button id="inspector-save-outline-btn" class="outline-button" type="button">保存大纲草稿</button>
+                    </div>
+                  </div>
+
+                  <div id="inspector-pane-rewrite" class="inspector-pane is-hidden" role="tabpanel">
+                    <div class="inspector-target-row">
+                      <span id="rewrite-target-label" class="inspector-label">当前目标：第 1 章</span>
+                      <span id="rewrite-target-lock" class="inspector-lock-pill is-hidden">已锁定</span>
+                    </div>
+                    <label class="inspector-field">
+                      <span class="inspector-sub-label">重写指令</span>
+                      <textarea id="rewrite-instruction" class="inspector-textarea" rows="4" placeholder="例如：加强冲突张力，把开头改成环境描写切入，保留人物核心动机。"></textarea>
+                    </label>
+                    <p id="rewrite-disabled-reason" class="inspector-notice is-hidden"></p>
+                    <div class="inspector-actions">
+                      <button id="rewrite-generate-btn" class="primary-button" type="button">生成重写预览</button>
+                      <button id="rewrite-cancel-btn" class="outline-button is-hidden" type="button">取消</button>
+                    </div>
+                    <p id="rewrite-error" class="inspector-error is-hidden" role="alert"></p>
+                    <div id="rewrite-preview-box" class="rewrite-preview-box is-hidden">
+                      <div id="rewrite-later-warning" class="rewrite-warning is-hidden" role="alert">
+                        重写早期章节不会自动修改后文，请自行确认后文衔接
+                      </div>
+                      <p id="rewrite-changes-summary" class="rewrite-changes-summary"></p>
+                      <div class="diff-legend">
+                        <span class="diff-legend-item is-remove">− 删除</span>
+                        <span class="diff-legend-item is-add">+ 新增</span>
+                        <span id="rewrite-diff-truncated" class="diff-truncated-note is-hidden">内容较长，已截断部分差异行</span>
+                      </div>
+                      <div id="rewrite-diff-view" class="rewrite-diff-view" aria-label="重写前后逐行对比"></div>
+                      <div class="inspector-actions rewrite-decision-actions">
+                        <button id="rewrite-accept-btn" class="primary-button" type="button">接受替换</button>
+                        <button id="rewrite-discard-btn" class="outline-button" type="button">取消</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="inspector-pane-versions" class="inspector-pane is-hidden" role="tabpanel">
+                    <div class="inspector-target-row">
+                      <span id="versions-target-label" class="inspector-label">第 1 章 · 版本记录</span>
+                      <span id="versions-target-lock" class="inspector-lock-pill is-hidden">已锁定</span>
+                    </div>
+                    <div id="versions-content" class="versions-content"></div>
+                    <p id="versions-error" class="inspector-error is-hidden" role="alert"></p>
+                    <div class="inspector-actions">
+                      <button id="rollback-chapter-btn" class="outline-button" type="button" disabled>恢复上一版</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="view-header">
+        <p class="view-kicker anim-fade-up delay-1">Project Archive</p>
+        <h1 class="view-title anim-blur-in delay-2">创作历史</h1>
+        <p class="view-desc anim-fade-up delay-3">所有故事都会以项目形态沉淀在这里，方便回看、续写和导出。</p>
+        <button id="refresh-history" class="outline-button anim-fade-up delay-4" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          刷新历史
+        </button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <div id="edit-toolbar" class="edit-toolbar is-hidden">
+    <div class="edit-toolbar-inner">
+      <span class="edit-toolbar-label">编辑选中文本</span>
+      <span id="edit-toolbar-locked-note" class="edit-toolbar-locked-note is-hidden">此章已锁定 · 仅可查看</span>
+      <button class="edit-btn edit-btn-direct" data-action="manual" type="button">直接修改</button>
+      <button class="edit-btn" data-action="rewrite" type="button">重写</button>
+      <button class="edit-btn" data-action="expand" type="button">扩写</button>
+      <button class="edit-btn" data-action="compress" type="button">缩写</button>
+      <button class="edit-btn" data-action="polish" type="button">润色</button>
+      <button class="edit-btn edit-btn-close" type="button">关闭</button>
+    </div>
+  </div>
+
+  <div id="edit-modal-overlay" class="modal-overlay is-hidden">
+    <div class="modal edit-modal">
+      <div class="modal-head">
+        <h2>编辑结果</h2>
+        <button class="modal-close" id="edit-modal-close" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="edit-result-info">
+          <span id="edit-action-label" class="edit-action-badge"></span>
+          <span id="edit-changes-summary" class="edit-changes-text"></span>
+        </div>
+        <div class="edit-result-preview">
+          <h4>修改后（可直接编辑）</h4>
+          <textarea id="edit-result-text" class="edit-result-textarea" rows="6"></textarea>
+        </div>
+        <div class="edit-original-preview">
+          <h4>原始内容</h4>
+          <pre id="edit-original-text"></pre>
+        </div>
+        <p id="edit-modal-error" class="edit-modal-error is-hidden" role="alert"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="outline-button" id="edit-cancel-btn" type="button">取消</button>
+        <button class="primary-button" id="edit-apply-btn" type="button">应用修改</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="agent-card-template">
+    <article class="agent-card">
+      <div class="agent-card-head">
+        <div class="agent-left">
+          <span class="agent-index"></span>
+          <div>
+            <h3 class="agent-name"></h3>
+            <p class="agent-role"></p>
+          </div>
+        </div>
+        <span class="agent-status">待命</span>
+      </div>
+    </article>
+  </template>
+
+  <script src="/h5/sse.js" defer></script>
+  <script src="/h5/studio_state.js" defer></script>
+  <script src="/h5/app.js" defer></script>
+</body>
+</html>
